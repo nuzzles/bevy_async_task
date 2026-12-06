@@ -20,7 +20,7 @@ Bevy Async Task provides Bevy system parameters to run asynchronous tasks in the
 
 |bevy|bevy_async_task|
 |---|---|
-|0.20|main|
+|0.20|0.14,main|
 |0.19|0.13|
 |0.18|0.12|
 |0.17|0.9-0.11|
