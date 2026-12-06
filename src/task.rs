@@ -84,7 +84,6 @@ where
 
     /// Split the task into a runnable future and receiver.
     /// This is a low-level operation and only useful for specific needs.
-    #[must_use]
     pub fn split(self) -> (impl ConditionalSendFuture<Output = ()>, AsyncReceiver<T>) {
         let (tx, rx) = oneshot::channel();
         let waker = Arc::new(AtomicWaker::new());
@@ -179,7 +178,6 @@ where
 
     /// Split the task into a runnable future and receiver.
     /// This is a low-level operation and only useful for specific needs.
-    #[must_use]
     pub fn split(
         self,
     ) -> (
