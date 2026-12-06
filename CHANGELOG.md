@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - This release supports **Bevy 0.20**.
 
+## [0.14.0] - 2026-12-06
+
+- This release supports **Bevy 0.20**. ([#24](https://github.com/nuzzles/bevy_async_task/pull/24))
+
 ## [0.13.0] - 2026-06-24
 
 - This release supports **Bevy 0.19**.
@@ -181,7 +185,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/nuzzles/bevy_async_task/compare/v0.13.0...HEAD
+[unreleased]: https://github.com/nuzzles/bevy_async_task/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/nuzzles/bevy_async_task/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/nuzzles/bevy_async_task/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/nuzzles/bevy_async_task/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/nuzzles/bevy_async_task/compare/v0.11.0...v0.11.1
