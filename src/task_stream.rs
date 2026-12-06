@@ -1,8 +1,8 @@
 use std::task::Poll;
 
 use bevy_ecs::change_detection::Tick;
-use bevy_ecs::system::ExclusiveSystemParam;
 use bevy_ecs::system::ReadOnlySystemParam;
+use bevy_ecs::system::SystemAccess;
 use bevy_ecs::system::SystemMeta;
 use bevy_ecs::system::SystemParam;
 use bevy_ecs::system::SystemParamValidationError;
@@ -84,22 +84,6 @@ where
     }
 }
 
-impl<T: Send + 'static> ExclusiveSystemParam for TaskStream<'_, T> {
-    type State = SyncCell<Option<AsyncStreamReceiver<T>>>;
-    type Item<'s> = TaskStream<'s, T>;
-
-    fn init(_world: &mut World, _system_meta: &mut SystemMeta) -> Self::State {
-        SyncCell::new(None)
-    }
-
-    fn get_param<'s>(
-        state: &'s mut Self::State,
-        _system_meta: &SystemMeta,
-    ) -> Result<Self::Item<'s>, SystemParamValidationError> {
-        Ok(TaskStream(state.get()))
-    }
-}
-
 // SAFETY: only local state is accessed
 unsafe impl<T: Send + 'static> ReadOnlySystemParam for TaskStream<'_, T> {}
 
@@ -125,7 +109,7 @@ unsafe impl<T: Send + 'static> SystemParam for TaskStream<'_, T> {
     fn init_access(
         _state: &Self::State,
         _system_meta: &mut SystemMeta,
-        _component_access_set: &mut bevy_ecs::query::FilteredAccessSet,
+        _access: &mut SystemAccess,
         _world: &mut World,
     ) {
     }

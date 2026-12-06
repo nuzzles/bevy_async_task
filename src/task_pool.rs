@@ -1,8 +1,8 @@
 use std::task::Poll;
 
 use bevy_ecs::change_detection::Tick;
-use bevy_ecs::system::ExclusiveSystemParam;
 use bevy_ecs::system::ReadOnlySystemParam;
+use bevy_ecs::system::SystemAccess;
 use bevy_ecs::system::SystemMeta;
 use bevy_ecs::system::SystemParam;
 use bevy_ecs::system::SystemParamValidationError;
@@ -61,22 +61,6 @@ impl<T: ConditionalSend + 'static> TaskPool<'_, T> {
     }
 }
 
-impl<T: Send + 'static> ExclusiveSystemParam for TaskPool<'_, T> {
-    type State = SyncCell<Vec<AsyncReceiver<T>>>;
-    type Item<'s> = TaskPool<'s, T>;
-
-    fn init(_world: &mut World, _system_meta: &mut SystemMeta) -> Self::State {
-        SyncCell::new(vec![])
-    }
-
-    #[inline]
-    fn get_param<'s>(
-        state: &'s mut Self::State,
-        _system_meta: &SystemMeta,
-    ) -> Result<Self::Item<'s>, SystemParamValidationError> {
-        Ok(TaskPool(state.get()))
-    }
-}
 // SAFETY: only local state is accessed
 unsafe impl<T: Send + 'static> ReadOnlySystemParam for TaskPool<'_, T> {}
 // SAFETY: only local state is accessed
@@ -101,7 +85,7 @@ unsafe impl<T: Send + 'static> SystemParam for TaskPool<'_, T> {
     fn init_access(
         _state: &Self::State,
         _system_meta: &mut SystemMeta,
-        _component_access_set: &mut bevy_ecs::query::FilteredAccessSet,
+        _access: &mut SystemAccess,
         _world: &mut World,
     ) {
     }
@@ -151,22 +135,6 @@ impl<T: ConditionalSend + 'static> TimedTaskPool<'_, T> {
     }
 }
 
-impl<T: Send + 'static> ExclusiveSystemParam for TimedTaskPool<'_, T> {
-    type State = SyncCell<Vec<AsyncReceiver<Result<T, TimeoutError>>>>;
-    type Item<'s> = TimedTaskPool<'s, T>;
-
-    fn init(_world: &mut World, _system_meta: &mut SystemMeta) -> Self::State {
-        SyncCell::new(vec![])
-    }
-
-    #[inline]
-    fn get_param<'s>(
-        state: &'s mut Self::State,
-        _system_meta: &SystemMeta,
-    ) -> Result<Self::Item<'s>, SystemParamValidationError> {
-        Ok(TimedTaskPool(state.get()))
-    }
-}
 // SAFETY: only local state is accessed
 unsafe impl<T: Send + 'static> ReadOnlySystemParam for TimedTaskPool<'_, T> {}
 // SAFETY: only local state is accessed
@@ -191,7 +159,7 @@ unsafe impl<T: Send + 'static> SystemParam for TimedTaskPool<'_, T> {
     fn init_access(
         _state: &Self::State,
         _system_meta: &mut SystemMeta,
-        _component_access_set: &mut bevy_ecs::query::FilteredAccessSet,
+        _access: &mut SystemAccess,
         _world: &mut World,
     ) {
     }
