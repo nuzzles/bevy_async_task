@@ -8,9 +8,6 @@ jobs:
     - name: Setup | Checkout
       uses: actions/checkout@v4
 
-    - name: Setup | Ubuntu dependencies
-      run: sudo apt install libasound2-dev libudev-dev pkg-config
-
     - name: Setup | Toolchain
       uses: dtolnay/rust-toolchain@stable
       with:
@@ -30,9 +27,6 @@ jobs:
     steps:
     - name: Setup | Checkout
       uses: actions/checkout@v4
-
-    - name: Setup | Ubuntu dependencies
-      run: sudo apt install libasound2-dev libudev-dev pkg-config
 
     - name: Setup | Rust
       uses: dtolnay/rust-toolchain@stable
@@ -54,9 +48,6 @@ jobs:
     steps:
     - name: Setup | Checkout
       uses: actions/checkout@v4
-
-    - name: Setup | Ubuntu dependencies
-      run: sudo apt install libasound2-dev libudev-dev pkg-config
 
     - name: Setup | Rust
       uses: dtolnay/rust-toolchain@stable
